@@ -1,0 +1,277 @@
+:root {
+    /* Colores personalizados */
+    --color-primary: #004dff;
+    --color-primary-hover: #057dff;
+    --color-primary-active: #163888;
+}
+
+.color-primary {
+    --color-primary: #1890ff;
+    --color-primary-hover: #057dff;
+    --color-primary-active: #163888;
+}
+.color-secondary {
+    --color-primary: #6f7981;
+    --color-primary-hover: #5a6268;
+    --color-primary-active: #545b62;
+}
+.color-success {
+    --color-primary: #4bd08b;
+    --color-primary-hover: #028a58;
+    --color-primary-active: #006e46;
+}
+.color-danger {
+    --color-primary: #fb977d;
+    --color-primary-hover: #c82333;
+    --color-primary-active: #bd2130;
+}
+.color-warning {
+    --color-primary: #f7a34b;
+    --color-primary-hover: #e0a800;
+    --color-primary-active: #d39e00;
+}
+.color-info {
+    --color-primary: #20bfc0;
+    --color-primary-hover: #138496;
+    --color-primary-active: #117a8b;
+}
+
+.pag-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.pag-card h1 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 1rem;
+    color: #444444;
+    padding: 1.5rem;
+}
+
+.pag-card:hover {
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+}
+
+.btn-content {
+    position: relative;
+    display: inline-block;
+}
+.btn-circular {
+    width: 30px;
+    height: 30px;
+    margin: 5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    opacity: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+    border: none;
+}
+.btn-circular i {
+    height: 14px;
+    width: 14px;
+    font-size: 14px;
+    color: #919191;
+    opacity: 1;
+}
+.btn-circular:hover {
+    background-color: var(--color-primary);
+    opacity: 1;
+    color: #fff;
+}
+.btn-circular:hover i {
+    color: #fff;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 75px; /* distancia del botón */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #111827;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    transform-origin: bottom center;
+    transform: translateX(-50%) scale(0.9);
+}
+
+/* Flechita del tooltip */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #111827 transparent transparent transparent;
+}
+
+/* Mostrar tooltip al hacer hover */
+.btn-content:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(70%) scale(1);
+}
+
+.botapp {
+    position: relative;
+    padding: 10px 25px;
+    border-radius: 25px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.4s;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.botapp:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    background: var(--color-primary-hover);
+    background-position: right center;
+    background-size: 200% auto;
+    -webkit-animation: pulse 2s infinite;
+    animation: pulse512 1.5s infinite;
+    color: #fff;
+}
+
+.botapp:active {
+    transform: scale(0.97);
+    box-shadow: 7px 5px 56px -10px var(--color-primary-active);
+    background: var(--color-primary-active);
+}
+
+.botapp:hover::before {
+    animation: shine 1.5s ease-out infinite;
+}
+
+.botapp::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100%;
+    background-image: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0) 150%
+    );
+    top: 0;
+    left: 1px;
+    opacity: 0;
+}
+
+@keyframes shine {
+    0% {
+        left: 100px;
+        opacity: 0.6;
+    }
+    60% {
+        left: 00%;
+    }
+
+    to {
+        left: 40%;
+    }
+}
+
+@keyframes pulse512 {
+    0% {
+        box-shadow: 0 0 0 0 var(--color-primary-hover);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgb(218 103 68 / 0%);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgb(218 103 68 / 0%);
+    }
+}
+
+[data-bs-theme="dark"] .botapp {
+    color: white;
+}
+
+[data-bs-theme="dark"] .botapp:hover {
+    color: white;
+}
+
+[data-bs-theme="dark"] .btn-circular {
+    width: 30px;
+    height: 30px;
+    margin: 5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    opacity: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+    border: none;
+}
+
+[data-bs-theme="dark"] .btn-circular i {
+    color: #dbdbdb;
+}
+
+[data-bs-theme="dark"] .btn-circular:hover {
+    background-color: var(--color-primary);
+}
+[data-bs-theme="dark"] .btn-circular:hover i {
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .tooltip {
+    position: absolute;
+    bottom: 90px; /* distancia del botón */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #111827;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    transform-origin: bottom center;
+    transform: translateX(-50%) scale(0.9);
+}
+
+[data-bs-theme="dark"] .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-30%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #697a9e transparent transparent transparent;
+}
+[data-bs-theme="dark"] .btn-content:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(95%) scale(1);
+}
